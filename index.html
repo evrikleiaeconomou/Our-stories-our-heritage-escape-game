@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Stories, Our Heritage — Escape Quiz</title>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --card: #ffffff;
+      --ink: #1f2937;
+      --muted: #5b6472;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --border: #dbe3ef;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #eef4ff 0%, var(--bg) 55%);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 20px 14px 40px;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 22px;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.1);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .topbar {
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      color: #fff;
+      padding: 18px 22px;
+    }
+    .topbar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.9;
+      font-weight: 700;
+    }
+    h1 {
+      margin: 2px 0 0;
+      font-size: 22px;
+    }
+    .badges {
+      display: flex;
+      gap: 8px;
+    }
+    .badge {
+      background: rgba(255,255,255,0.18);
+      border-radius: 12px;
+      padding: 6px 12px;
+      text-align: center;
+      min-width: 76px;
+    }
+    .badge small { display: block; font-size: 10px; opacity: 0.85; }
+    .badge strong { font-size: 15px; }
+    .progress-track {
+      height: 8px;
+      background: rgba(255,255,255,0.25);
+      border-radius: 999px;
+      margin-top: 14px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #fde047, #4ade80);
+      transition: width 0.3s ease;
+    }
+    .rooms {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .room-pill {
+      background: rgba(255,255,255,0.18);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .room-pill.active { background: #facc15; color: #1f2937; }
+    .room-pill.done { background: #22c55e; color: #fff; }
+    .content { padding: 24px; }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .room-tag {
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .q-text {
+      font-size: 22px;
+      line-height: 1.3;
+      margin: 0 0 18px;
+      font-weight: 800;
+    }
+    .options {
+      display: grid;
+      gap: 12px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 18px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      color: var(--ink);
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #eff6ff;
+      transform: translateY(-1px);
+    }
+    .opt-btn.correct {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+    .opt-btn.wrong {
+      border-color: var(--err);
+      background: var(--err-bg);
+      color: var(--err);
+    }
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    .hint-btn {
+      background: #fef3c7;
+      color: #92400e;
+      border: 2px solid #f59e0b;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .feedback {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      display: none;
+    }
+    .feedback.show { display: block; }
+    .feedback.hint { background: #fffbeb; color: #92400e; border: 1px solid #fcd34d; }
+    .feedback.err { background: var(--err-bg); color: var(--err); }
+    .feedback.ok { background: var(--ok-bg); color: var(--ok); }
+    .footer {
+      background: #fefce8;
+      border-top: 1px solid #fde68a;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--primary-dark);
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: underline;
+      font-size: 14px;
+    }
+    .end-box { text-align: center; padding: 20px 8px; }
+    .end-stats {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin: 18px 0 24px;
+      flex-wrap: wrap;
+    }
+    .stat-card {
+      background: #f1f5f9;
+      border-radius: 14px;
+      padding: 14px 22px;
+      min-width: 140px;
+    }
+    .primary-btn {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 24px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="topbar-row">
+        <div>
+          <div class="eyebrow">eTwinning Escape Game</div>
+          <h1>Our Stories, Our Heritage</h1>
+        </div>
+        <div class="badges">
+          <div class="badge"><small>DOOR</small><strong id="doorBadge">Q1 / 14</strong></div>
+          <div class="badge"><small>TIME</small><strong id="timeBadge">00:00</strong></div>
+        </div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="rooms">
+        <div class="room-pill" id="room-GR">🇬🇷 Greece</div>
+        <div class="room-pill" id="room-TR">🇹🇷 Turkey</div>
+        <div class="room-pill" id="room-IT">🇮🇹 Italy</div>
+      </div>
+    </div>
+
+    <div class="content" id="gameContent"></div>
+
+    <div class="footer">
+      <div>
+        Have fun &amp; learn together! 🌍 · <strong>Edited &amp; randomized by [Το Ονοματεπώνυμό σου] — [Το Σχολείο σου]</strong>
+      </div>
+      <button class="link-btn" id="restartBtn" type="button">Restart 🔄</button>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      { room: "GR", label: "Room 1: Greece", emoji: "🏛️", q: "Why do Greek people hide a coin in the New Year cake (Vassilopita)?",
+        options: [
+          { t: "For good luck!", e: "🍀", ok: true },
+          { t: "To pay the baker", e: "🪙", ok: false },
+          { t: "To mark the first slice", e: "🍰", ok: false }
+        ],
+        hint: "Think about the blessing people wish for at the start of a new year."
+      },
+      { room: "GR", label: "Room 1: Greece", emoji: "🎶", q: "What do Greek kids hold when they sing Christmas carols?",
+        options: [
+          { t: "A metal triangle", e: "🔔", ok: true },
+          { t: "A wooden tambourine", e: "🥁", ok: false },
+          { t: "A small flute", e: "🪈", ok: false }
+        ],
+        hint: "It is a small percussion instrument that rings brightly."
+      },
+      { room: "GR", label: "Room 1: Greece", emoji: "🏝️", q: "In Greek islands, what do people decorate for sailors at Christmas?",
+        options: [
+          { t: "A small boat", e: "⛵", ok: true },
+          { t: "A lighthouse lantern", e: "🏮", ok: false },
+          { t: "A fishing net", e: "🕸️", ok: false }
+        ],
+        hint: "A maritime tradition older than the Christmas tree in Greece."
+      },
+      { room: "GR", label: "Room 1: Greece", emoji: "🎄", q: "What soup do many Greek families eat at Christmas?",
+        options: [
+          { t: "Chicken egg-lemon soup", e: "🍲", ok: true },
+          { t: "Lentil soup", e: "🥣", ok: false },
+          { t: "Fish soup", e: "🐟", ok: false }
+        ],
+        hint: "Avgolemono is a classic Greek comfort soup."
+      },
+      { room: "TR", label: "Room 2: Turkey", emoji: "❄️", q: "What do Turkish people drink a lot in winter?",
+        options: [
+          { t: "Hot tea & salep", e: "☕", ok: true },
+          { t: "Spiced apple cider", e: "🍎", ok: false },
+          { t: "Roasted barley coffee", e: "🥛", ok: false }
+        ],
+        hint: "One is brewed in double teapots; the other is thick, warm, and dusted with cinnamon."
+      },
+      { room: "TR", label: "Room 2: Turkey", emoji: "✨", q: "What is the famous Turkish shadow play called?",
+        options: [
+          { t: "Karagöz and Hacivat", e: "🎭", ok: true },
+          { t: "Nasreddin and Keloğlan", e: "📜", ok: false },
+          { t: "Dede Korkut", e: "🎪", ok: false }
+        ],
+        hint: "Two classic characters projected behind a lit screen."
+      },
+      { room: "TR", label: "Room 2: Turkey", emoji: "🥕", q: "What is the Turkish vegetable jar food with salty juice you can drink?",
+        options: [
+          { t: "Turşu (Pickles)", e: "🫙", ok: true },
+          { t: "Tarhana soup", e: "🥣", ok: false },
+          { t: "Zeytinyağlı", e: "🫒", ok: false }
+        ],
+        hint: "Fermented vegetables preserved in brine."
+      },
+      { room: "TR", label: "Room 2: Turkey", emoji: "🏔️", q: "What winter vehicle slides on snow in Sarıkamış races?",
+        options: [
+          { t: "A sled (Kızak)", e: "🛷", ok: true },
+          { t: "Snowshoes", e: "🥾", ok: false },
+          { t: "Ice skates", e: "⛸️", ok: false }
+        ],
+        hint: "Used for gliding downhill across snowy slopes."
+      },
+      { room: "IT", label: "Room 3: Italy", emoji: "⭐", q: "In Taranto, Italy, when does Christmas start?",
+        options: [
+          { t: "November 22 (St. Cecilia)", e: "📅", ok: true },
+          { t: "December 8 (Immaculate Conception)", e: "🕯️", ok: false },
+          { t: "December 13 (St. Lucy)", e: "✨", ok: false }
+        ],
+        hint: "It begins in late November with music and local celebrations."
+      },
+      { room: "IT", label: "Room 3: Italy", emoji: "🎉", q: "What is the old traditional Italian Christmas game?",
+        options: [
+          { t: "Tombola (Bingo)", e: "🎱", ok: true },
+          { t: "Scopa cards", e: "🃏", ok: false },
+          { t: "Morra", e: "✋", ok: false }
+        ],
+        hint: "Families gather around a board and numbered tokens."
+      },
+      { room: "IT", label: "Room 3: Italy", emoji: "🍰", q: "Which Christmas cake from Verona has NO candied fruit?",
+        options: [
+          { t: "Pandoro", e: "🎂", ok: true },
+          { t: "Panettone", e: "🧁", ok: false },
+          { t: "Panforte", e: "🥮", ok: false }
+        ],
+        hint: "Star-shaped, golden, and dusted with icing sugar—unlike its famous Milanese cousin."
+      },
+      { room: "IT", label: "Room 3: Italy", emoji: "😋", q: "What are 'pettole'?",
+        options: [
+          { t: "Sweet fried dough balls", e: "🍩", ok: true },
+          { t: "Stuffed pastry shells", e: "🥟", ok: false },
+          { t: "Almond biscotti", e: "🍪", ok: false }
+        ],
+        hint: "A southern Italian holiday treat fried until crisp."
+      },
+      { room: "IT", label: "Room 3: Italy", emoji: "🍪", q: "What is the shape of a 'cartellata' sweet?",
+        options: [
+          { t: "A flower / rose", e: "🌹", ok: true },
+          { t: "A braided crown", e: "👑", ok: false },
+          { t: "A folded star", e: "⭐", ok: false }
+        ],
+        hint: "Ribbon dough is pinched and coiled to resemble petals."
+      },
+      { room: "IT", label: "Room 3: Italy", emoji: "🎄", q: "What do kids love to visit in Martina Franca at Christmas?",
+        options: [
+          { t: "Santa's Village & lights", e: "🎅", ok: true },
+          { t: "An outdoor ice rink", e: "⛸️", ok: false },
+          { t: "A puppet theater", e: "🎭", ok: false }
+        ],
+        hint: "Festive illuminations and holiday attractions for families."
+      }
+    ];
+
+    function shuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    let deck = [];
+    let index = 0;
+    let seconds = 0;
+    let timerId = null;
+    let locked = false;
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function startTimer() {
+      clearInterval(timerId);
+      timerId = setInterval(() => {
+        seconds += 1;
+        document.getElementById("timeBadge").textContent = formatTime(seconds);
+      }, 1000);
+    }
+
+    function updateRooms(currentRoom) {
+      const order = ["GR", "TR", "IT"];
+      const currentIdx = order.indexOf(currentRoom);
+      order.forEach((code, idx) => {
+        const el = document.getElementById(`room-${code}`);
+        el.classList.remove("active", "done");
+        if (!currentRoom || idx < currentIdx) el.classList.add("done");
+        else if (idx === currentIdx) el.classList.add("active");
+      });
+    }
+
+    function initGame() {
+      deck = QUESTIONS.map(item => ({ ...item, shuffled: shuffle(item.options) }));
+      index = 0;
+      seconds = 0;
+      locked = false;
+      document.getElementById("timeBadge").textContent = "00:00";
+      startTimer();
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const item = deck[index];
+      locked = false;
+      document.getElementById("doorBadge").textContent = `Q${index + 1} / ${deck.length}`;
+      document.getElementById("progressFill").style.width = `${(index / deck.length) * 100}%`;
+      updateRooms(item.room);
+
+      const content = document.getElementById("gameContent");
+      content.innerHTML = `
+        <div class="meta-row">
+          <span class="room-tag">${item.label}</span>
+          <span>Question ${index + 1} of ${deck.length}</span>
+        </div>
+        <h2 class="q-text">${item.emoji} ${item.q}</h2>
+        <div class="options" id="optionsBox"></div>
+        <div class="actions">
+          <button class="hint-btn" id="hintBtn" type="button">Hint 💡</button>
+        </div>
+        <div class="feedback" id="feedbackBox"></div>
+      `;
+
+      const box = document.getElementById("optionsBox");
+      item.shuffled.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-btn";
+        btn.innerHTML = `<span>${opt.e}</span><span>${opt.t}</span>`;
+        btn.addEventListener("click", () => handleAnswer(btn, opt.ok));
+        box.appendChild(btn);
+      });
+
+      document.getElementById("hintBtn").addEventListener("click", () => {
+        const fb = document.getElementById("feedbackBox");
+        fb.className = "feedback show hint";
+        fb.textContent = `💡 Hint: ${item.hint}`;
+      });
+    }
+
+    function handleAnswer(btn, isOk) {
+      if (locked) return;
+      const fb = document.getElementById("feedbackBox");
+      if (!isOk) {
+        btn.classList.add("wrong");
+        btn.disabled = true;
+        fb.className = "feedback show err";
+        fb.textContent = "Not quite — check the Hint if you need a clue, then try again!";
+        return;
+      }
+      locked = true;
+      btn.classList.add("correct");
+      fb.className = "feedback show ok";
+      fb.textContent = "Unlocked! Moving to the next door...";
+      setTimeout(() => {
+        index += 1;
+        if (index < deck.length) renderQuestion();
+        else renderFinish();
+      }, 650);
+    }
+
+    function renderFinish() {
+      clearInterval(timerId);
+      document.getElementById("doorBadge").textContent = "14 / 14";
+      document.getElementById("progressFill").style.width = "100%";
+      updateRooms(null);
+      document.getElementById("gameContent").innerHTML = `
+        <div class="end-box">
+          <h2>🎉 MISSION COMPLETE!</h2>
+          <p>You unlocked all 14 doors of <strong>Our Stories, Our Heritage</strong>!</p>
+          <p>Edited &amp; randomized by <strong>[Το Ονοματεπώνυμό σου] — [Το Σχολείο σου]</strong></p>
+          <div class="end-stats">
+            <div class="stat-card"><small>DOORS</small><div><strong>14 / 14</strong></div></div>
+            <div class="stat-card"><small>TIME</small><div><strong>${formatTime(seconds)}</strong></div></div>
+          </div>
+          <button class="primary-btn" id="playAgainBtn" type="button">Play Again 🔄</button>
+        </div>
+      `;
+      document.getElementById("playAgainBtn").addEventListener("click", initGame);
+    }
+
+    document.getElementById("restartBtn").addEventListener("click", initGame);
+    initGame();
+  </script>
+</body>
+</html>
