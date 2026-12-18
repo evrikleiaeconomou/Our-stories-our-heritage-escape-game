@@ -3,535 +3,684 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Our Stories, Our Heritage — eTwinning Escape Game</title>
+  <title>eTwinning Christmas Escape Game</title>
   <style>
     :root {
-      --bg1: #fff3e6;
-      --bg2: #e8f3ff;
-      --card: #ffffff;
-      --ink: #172554;
-      --muted: #52607a;
-      --bar1: #4f46e5;
-      --bar2: #0ea5e9;
-      --ok: #16a34a;
-      --ok-bg: #dcfce7;
-      --err: #e11d48;
-      --err-bg: #ffe4e6;
-      --hint-bg: #fef9c3;
-      --hint-bd: #fde047;
-      --bd: #dbeafe;
+      --bg-gradient: linear-gradient(135deg, #f3f7ff 0%, #fff6e5 100%);
+      --card-bg: #ffffff;
+      --primary: #3b82f6;
+      --primary-dark: #2563eb;
+      --green: #10b981;
+      --green-bg: #d1fae5;
+      --yellow: #fbbf24;
+      --yellow-bg: #fef3c7;
+      --red: #ef4444;
+      --red-bg: #fee2e2;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
     }
-    * { box-sizing: border-box; }
-    body {
+
+    * {
+      box-sizing: border-box;
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(135deg, var(--bg1), var(--bg2));
-      color: var(--ink);
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
       min-height: 100vh;
-      padding: 20px 14px 44px;
+      background: var(--bg-gradient);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: var(--text);
     }
-    .wrap {
-      max-width: 780px;
-      margin: 0 auto;
-      background: var(--card);
+
+    .game-container {
+      width: 100%;
+      max-width: 680px;
+      background: var(--card-bg);
       border-radius: 24px;
-      box-shadow: 0 20px 50px rgba(23, 37, 84, 0.12);
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.1);
       overflow: hidden;
-      border: 1px solid var(--bd);
+      border: 1px solid #e2e8f0;
     }
-    .hero {
-      background: linear-gradient(90deg, var(--bar1), var(--bar2));
-      color: #fff;
-      padding: 20px 24px 18px;
+
+    .header {
+      background: linear-gradient(90deg, #4f46e5, #3b82f6);
+      padding: 20px 24px 24px;
+      color: white;
     }
-    .hero-top {
+
+    .header-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+      margin-bottom: 14px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+
+    .header-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
     }
-    .key-badge {
-      font-size: 30px;
-      line-height: 1;
-      background: rgba(255,255,255,0.18);
-      padding: 10px 12px;
-      border-radius: 16px;
-    }
-    .eyebrow {
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      opacity: 0.92;
-      font-weight: 700;
-    }
-    h1 {
-      margin: 2px 0 0;
-      font-size: clamp(22px, 4vw, 30px);
-      line-height: 1.15;
-    }
-    .stats {
-      display: flex;
-      gap: 8px;
-    }
-    .stat {
-      background: rgba(255,255,255,0.18);
-      border: 1px solid rgba(255,255,255,0.28);
-      border-radius: 12px;
-      padding: 7px 12px;
-      text-align: center;
-      min-width: 78px;
-    }
-    .stat span {
-      display: block;
-      font-size: 10px;
-      letter-spacing: 0.06em;
-      opacity: 0.9;
-      font-weight: 700;
-    }
-    .stat strong {
-      font-size: 16px;
-    }
-    .progress-wrap {
-      margin-top: 14px;
+
+    .progress-bar-bg {
+      width: 100%;
       height: 10px;
-      background: rgba(255,255,255,0.25);
+      background: rgba(255, 255, 255, 0.25);
       border-radius: 999px;
       overflow: hidden;
+      margin-bottom: 16px;
     }
-    .progress-bar {
+
+    .progress-bar-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #fde047, #4ade80);
-      transition: width 0.3s ease;
+      background: linear-gradient(90deg, #fbbf24, #34d399);
+      border-radius: 999px;
+      transition: width 0.4s ease;
     }
-    .countries {
+
+    .rooms {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-top: 14px;
     }
-    .country-pill {
-      background: rgba(255,255,255,0.18);
-      color: #fff;
-      border-radius: 12px;
-      padding: 9px 12px;
+
+    .room-pill {
       text-align: center;
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
       font-weight: 700;
-      font-size: 14px;
-      border: 2px solid transparent;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      transition: all 0.25s ease;
     }
-    .country-pill.active {
-      background: #facc15;
-      color: #172554;
-      border-color: #fef08a;
+
+    .room-pill.active {
+      background: var(--yellow);
+      color: #1e293b;
+      transform: scale(1.03);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
     }
-    .country-pill.done {
+
+    .room-pill.completed {
       background: #10b981;
-      color: #fff;
+      color: white;
     }
-    .body {
-      padding: 26px 24px 28px;
+
+    .content {
+      padding: 28px 26px;
     }
+
     .meta-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
+      margin-bottom: 18px;
     }
-    .room-tag {
-      background: #e0f2fe;
-      color: #0369a1;
-      font-weight: 800;
-      font-size: 13px;
-      padding: 6px 12px;
+
+    .room-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--green-bg);
+      color: #065f46;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 14px;
       border-radius: 999px;
     }
-    .q-count {
-      color: var(--muted);
+
+    .q-counter {
+      font-size: 0.9rem;
       font-weight: 700;
-      font-size: 14px;
+      color: var(--muted);
     }
-    .question {
-      font-size: clamp(20px, 3.2vw, 26px);
+
+    .question-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .question-emoji {
+      font-size: 2.3rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .question-text {
+      font-size: 1.45rem;
       font-weight: 800;
-      margin: 0 0 18px;
-      line-height: 1.28;
+      line-height: 1.3;
+      color: #0f172a;
     }
+
     .options {
-      display: grid;
+      display: flex;
+      flex-direction: column;
       gap: 12px;
+      margin-bottom: 20px;
     }
-    .opt {
+
+    .option-btn {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       width: 100%;
       text-align: left;
+      padding: 16px 20px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
       background: #f8fafc;
       border: 2px solid #cbd5e1;
       border-radius: 16px;
-      padding: 15px 18px;
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--ink);
       cursor: pointer;
-      transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
+      transition: all 0.18s ease;
     }
-    .opt:hover:not(:disabled) {
-      transform: translateY(-1px);
-      border-color: var(--bar2);
+
+    .option-btn:hover:not(:disabled) {
       background: #eff6ff;
+      border-color: var(--primary);
+      transform: translateY(-1px);
     }
-    .opt.wrong {
-      background: var(--err-bg);
-      border-color: var(--err);
-      color: #9f1239;
+
+    .option-btn.correct {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: #065f46;
     }
-    .opt.right {
-      background: var(--ok-bg);
-      border-color: var(--ok);
-      color: #166534;
+
+    .option-btn.wrong {
+      background: var(--red-bg);
+      border-color: var(--red);
+      color: #991b1b;
     }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-emoji {
+      font-size: 1.4rem;
+      width: 28px;
+      text-align: center;
+    }
+
     .feedback {
-      margin-top: 14px;
-      border-radius: 14px;
-      padding: 13px 16px;
-      font-weight: 800;
-      font-size: 17px;
-      display: none;
-    }
-    .feedback.err {
-      display: block;
-      background: var(--err-bg);
-      color: #be123c;
-      border: 1px solid #fda4af;
-    }
-    .feedback.ok {
-      display: block;
-      background: var(--ok-bg);
-      color: #15803d;
-      border: 1px solid #86efac;
-    }
-    .hint-box {
-      margin-top: 14px;
-      background: var(--hint-bg);
-      border: 2px solid var(--hint-bd);
-      color: #713f12;
-      border-radius: 14px;
-      padding: 13px 16px;
-      font-size: 16px;
+      min-height: 24px;
       font-weight: 700;
-      display: none;
+      font-size: 0.98rem;
+      margin-bottom: 14px;
     }
-    .hint-box.show { display: block; }
+
+    .feedback.ok { color: #059669; }
+    .feedback.err { color: #dc2626; }
+
     .actions {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-top: 18px;
       flex-wrap: wrap;
     }
-    .btn {
-      border: none;
-      border-radius: 14px;
-      padding: 12px 18px;
-      font-size: 16px;
-      font-weight: 800;
+
+    .hint-btn {
+      background: var(--yellow-bg);
+      color: #92400e;
+      border: 2px solid #fcd34d;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
-    .btn-hint {
-      background: #fef08a;
-      color: #713f12;
-      border: 2px solid #facc15;
+
+    .hint-btn:hover {
+      background: #fde68a;
     }
-    .btn-next {
-      background: linear-gradient(90deg, var(--bar1), var(--bar2));
-      color: #fff;
+
+    .next-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
       display: none;
     }
-    .btn-next.show { display: inline-flex; align-items: center; gap: 8px; }
-    .complete {
-      text-align: center;
-      padding: 16px 8px 8px;
+
+    .next-btn:hover {
+      background: var(--primary-dark);
     }
-    .trophy-row {
-      font-size: 56px;
-      margin-bottom: 10px;
+
+    .hint-box {
+      display: none;
+      margin-top: 14px;
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      color: #78350f;
+      font-weight: 600;
     }
-    .complete h2 {
-      margin: 0 0 10px;
-      font-size: clamp(26px, 4.5vw, 36px);
-      color: var(--bar1);
-    }
-    .complete p {
-      margin: 0 auto 22px;
-      max-width: 560px;
-      font-size: 18px;
-      line-height: 1.45;
+
+    .footer {
+      border-top: 1px solid #e2e8f0;
+      padding: 14px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+      font-size: 0.9rem;
       color: var(--muted);
       font-weight: 600;
     }
-    .summary-cards {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
+
+    .restart-link {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .end-screen {
+      text-align: center;
+      padding: 36px 20px;
+    }
+
+    .end-emoji {
+      font-size: 4rem;
+      margin-bottom: 12px;
+    }
+
+    .end-screen h2 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+
+    .end-screen p {
+      font-size: 1.1rem;
+      color: var(--muted);
       margin-bottom: 24px;
     }
-    .sum-card {
-      border-radius: 18px;
-      padding: 14px 24px;
-      min-width: 150px;
+
+    .play-again-btn {
+      background: var(--green);
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .sum-doors { background: #dcfce7; color: #166534; }
-    .sum-time { background: #fef9c3; color: #854d0e; }
-    .sum-card span {
-      display: block;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-    }
-    .sum-card strong {
-      font-size: 28px;
-    }
-    .btn-play {
-      background: linear-gradient(90deg, var(--bar1), var(--bar2));
-      color: #fff;
-      padding: 15px 30px;
-      font-size: 19px;
-      border-radius: 16px;
-      box-shadow: 0 10px 24px rgba(79, 70, 229, 0.28);
-    }
-    .footer {
-      text-align: center;
-      padding: 14px 20px 20px;
-      font-size: 13px;
-      color: var(--muted);
-      border-top: 1px solid #eef2ff;
+
+    .play-again-btn:hover {
+      background: #059669;
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="hero">
-      <div class="hero-top">
-        <div class="brand">
-          <div class="key-badge">🔑</div>
-          <div>
-            <div class="eyebrow">eTwinning Escape Game</div>
-            <h1>Our Stories, Our Heritage</h1>
-          </div>
-        </div>
-        <div class="stats">
-          <div class="stat">
-            <span>DOOR</span>
-            <strong id="doorStat">1 / 14</strong>
-          </div>
-          <div class="stat">
-            <span>TIME</span>
-            <strong id="timeStat">00:00</strong>
-          </div>
-        </div>
+  <div class="game-container">
+    <div class="header">
+      <div class="header-top">
+        <div class="header-title">Our Stories, Our Heritage — Escape Game</div>
       </div>
-      <div class="progress-wrap">
-        <div class="progress-bar" id="progressBar"></div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressBar"></div>
       </div>
-      <div class="countries">
-        <div class="country-pill" id="pill-GR">🇬🇷 Greece</div>
-        <div class="country-pill" id="pill-TR">🇹🇷 Turkey</div>
-        <div class="country-pill" id="pill-IT">🇮🇹 Italy</div>
+      <div class="rooms">
+        <div class="room-pill active" id="pill-GR">GR Greece</div>
+        <div class="room-pill" id="pill-TR">TR Turkey</div>
+        <div class="room-pill" id="pill-IT">IT Italy</div>
       </div>
     </div>
 
-    <div class="body" id="gameBody"></div>
+    <div class="content" id="gameContent">
+      <div class="meta-row">
+        <span class="room-badge" id="roomBadge">GR Room 1: Greece</span>
+        <span class="q-counter" id="qCounter">Question 1 of 14</span>
+      </div>
+
+      <div class="question-box">
+        <div class="question-emoji" id="qEmoji">🎶</div>
+        <div class="question-text" id="qText">Loading...</div>
+      </div>
+
+      <div class="options" id="optionsContainer"></div>
+
+      <div class="feedback" id="feedback"></div>
+
+      <div class="actions">
+        <button class="hint-btn" id="hintBtn">Hint 💡</button>
+        <button class="next-btn" id="nextBtn">Next Question ➜</button>
+      </div>
+
+      <div class="hint-box" id="hintBox"></div>
+    </div>
 
     <div class="footer">
-      Evrikelia Economou — 25th Primary School of Trikala, Greece
+      <span>Have fun &amp; learn together! 🌍</span>
+      <button class="restart-link" id="restartBtn">Restart 🔄</button>
     </div>
   </div>
 
   <script>
-    const DOORS = [
-      { country: "GR", room: "Room 1: Greece", emoji: "🍪", q: "Which honey cookie is famous at Greek Christmas?", options: ["🍪 Melomakarono", "🍕 Pizza", "🌮 Taco"], answer: "🍪 Melomakarono", hint: "It has honey and walnuts!" },
-      { country: "GR", room: "Room 1: Greece", emoji: "🎶", q: "What do Greek kids hold when they sing Christmas carols?", options: ["🔔 A metal triangle", "⚽ A football", "📚 A book"], answer: "🔔 A metal triangle", hint: "You hit it and it makes a 'ting-ting' sound!" },
-      { country: "GR", room: "Room 1: Greece", emoji: "⛵", q: "In Greek islands, what do people decorate for sailors at Christmas?", options: ["⛵ A small boat", "🚲 A bicycle", "🚗 A big car"], answer: "⛵ A small boat", hint: "Sailors live on the sea!" },
-      { country: "GR", room: "Room 1: Greece", emoji: "🥧", q: "What is hidden inside the New Year cake (Vasilopita)?", options: ["🪙 A coin", "🔑 A key", "🧦 A sock"], answer: "🪙 A coin", hint: "Whoever finds it gets good luck!" },
-      { country: "GR", room: "Room 1: Greece", emoji: "🎄", q: "What is the Greek name for Christmas carols?", options: ["🎤 Kalanda", "🎭 Carnival", "🏀 Finals"], answer: "🎤 Kalanda", hint: "Kids sing them door to door!" },
+    const questions = [
+      // GR Room 1: Greece (Q1-Q4)
+      {
+        room: "GR",
+        roomLabel: "GR Room 1: Greece",
+        emoji: "🎶",
+        question: "Why do children knock on doors on Christmas Eve in Greece?",
+        options: [
+          { text: "To sing Christmas carols (Kalanda)", emoji: "🎵", correct: true },
+          { text: "To buy bread", emoji: "🍞", correct: false },
+          { text: "For a game", emoji: "🎲", correct: false }
+        ],
+        hint: "It's not about food or playing—it's a special holiday tradition."
+      },
+      {
+        room: "GR",
+        roomLabel: "GR Room 1: Greece",
+        emoji: "🔔",
+        question: "Which musical instrument do kids play while singing Kalanda?",
+        options: [
+          { text: "A metal triangle", emoji: "🔺", correct: true },
+          { text: "A tambourine", emoji: "🪘", correct: false },
+          { text: "A wooden flute", emoji: "🪈", correct: false }
+        ],
+        hint: "You don't blow into it, and it's not a round drum with little bells."
+      },
+      {
+        room: "GR",
+        roomLabel: "GR Room 1: Greece",
+        emoji: "⛵",
+        question: "What is the traditional Greek Christmas decoration by the sea?",
+        options: [
+          { text: "A decorated boat (Karavaki)", emoji: "⛵", correct: true },
+          { text: "A lighthouse", emoji: "🗼", correct: false },
+          { text: "A fishing net", emoji: "🕸️", correct: false }
+        ],
+        hint: "It's not a tall tower on the land, and you don't use it to catch fish."
+      },
+      {
+        room: "GR",
+        roomLabel: "GR Room 1: Greece",
+        emoji: "🍲",
+        question: "What warm traditional soup is often eaten on Christmas in Greece?",
+        options: [
+          { text: "Egg-lemon chicken soup (Avgolemono)", emoji: "🥣", correct: true },
+          { text: "Pumpkin soup", emoji: "🎃", correct: false },
+          { text: "Cold tomato soup", emoji: "🍅", correct: false }
+        ],
+        hint: "It's a traditional dish served warm—not orange and not cold."
+      },
 
-      { country: "TR", room: "Room 2: Turkey", emoji: "🎁", q: "What do people often give at New Year in Turkey?", options: ["🎟️ Lottery tickets", "🪨 Stones", "🧤 Snowballs"], answer: "🎟️ Lottery tickets", hint: "People hope to win a prize!" },
-      { country: "TR", room: "Room 2: Turkey", emoji: "🎅", q: "Where was Saint Nicholas (Noel Baba) born?", options: ["🌊 Turkey", "🏔️ Iceland", "🏜️ Egypt"], answer: "🌊 Turkey", hint: "In ancient Lycia, on the southern coast!" },
-      { country: "TR", room: "Room 2: Turkey", emoji: "🏠", q: "What is a warm family tradition for New Year in Turkey?", options: ["🍽️ Family dinner & games", "⛺ Camping in snow", "🏊 Swimming race"], answer: "🍽️ Family dinner & games", hint: "Everyone sits together at home!" },
-      { country: "TR", room: "Room 2: Turkey", emoji: "✨", q: "What do people wish for at New Year?", options: ["🍀 Good luck & health", "🌧️ Bad weather", "📚 Extra homework"], answer: "🍀 Good luck & health", hint: "Happy and safe days ahead!" },
-      { country: "TR", room: "Room 2: Turkey", emoji: "🎄", q: "What is the Turkish word for New Year?", options: ["🎉 Yılbaşı", "🌙 Ramadan", "⚽ Derbi"], answer: "🎉 Yılbaşı", hint: "It means 'head of the year'!" },
+      // TR Room 2: Turkey (Q5-Q8)
+      {
+        room: "TR",
+        roomLabel: "TR Room 2: Turkey",
+        emoji: "☕",
+        question: "What warm traditional drink do people love in Turkey in winter?",
+        options: [
+          { text: "Hot Salep with cinnamon", emoji: "☕", correct: true },
+          { text: "Iced juice", emoji: "🧃", correct: false },
+          { text: "Cold milkshake", emoji: "🥤", correct: false }
+        ],
+        hint: "It's a cozy drink for cold winter days, not an icy summer drink."
+      },
+      {
+        room: "TR",
+        roomLabel: "TR Room 2: Turkey",
+        emoji: "🎭",
+        question: "Which famous shadow puppet show is part of Turkish heritage?",
+        options: [
+          { text: "Karagöz and Hacivat", emoji: "🎭", correct: true },
+          { text: "Punch and Judy", emoji: "🎪", correct: false },
+          { text: "Pinocchio", emoji: "🪵", correct: false }
+        ],
+        hint: "It's a famous traditional shadow puppet show from Turkey."
+      },
+      {
+        room: "TR",
+        roomLabel: "TR Room 2: Turkey",
+        emoji: "🥣",
+        question: "Which traditional Turkish fermented winter drink is served with chickpeas?",
+        options: [
+          { text: "Boza", emoji: "🥛", correct: true },
+          { text: "Canned soup", emoji: "🥫", correct: false },
+          { text: "Tomato juice", emoji: "🍅", correct: false }
+        ],
+        hint: "It's neither a soup in a can nor a red juice."
+      },
+      {
+        room: "TR",
+        roomLabel: "TR Room 2: Turkey",
+        emoji: "❄️",
+        question: "What do children love to use on snowy winter hills in Turkey?",
+        options: [
+          { text: "A sled / skis", emoji: "🛷", correct: true },
+          { text: "A surfboard", emoji: "🏄", correct: false },
+          { text: "A skateboard", emoji: "🛹", correct: false }
+        ],
+        hint: "You don't use it on water or on the street—you use it in the snow!"
+      },
 
-      { country: "IT", room: "Room 3: Italy", emoji: "🍰", q: "Which sweet bread is famous at Italian Christmas?", options: ["🍞 Panettone", "🌭 Hot dog", "🥐 Croissant"], answer: "🍞 Panettone", hint: "A tall cake with dried fruit!" },
-      { country: "IT", room: "Room 3: Italy", emoji: "🧹", q: "Who brings gifts or coal on January 6 in Italy?", options: ["🧙‍♀️ La Befana", "🐉 A dragon", "🤖 A robot"], answer: "🧙‍♀️ La Befana", hint: "A kind witch riding a broom!" },
-      { country: "IT", room: "Room 3: Italy", emoji: "🕯️", q: "What do families set up at home in Italy?", options: ["⭐ A nativity scene", "⛺ A space tent", "🎢 A roller coaster"], answer: "⭐ A nativity scene", hint: "It shows baby Jesus and Mary!" },
-      { country: "IT", room: "Room 3: Italy", emoji: "🟥", q: "What color do Italians wear for New Year luck?", options: ["❤️ Red", "🖤 Black", "🩶 Gray"], answer: "❤️ Red", hint: "A bright love & luck color!" }
+      // IT Room 3: Italy (Q9-Q14)
+      {
+        room: "IT",
+        roomLabel: "IT Room 3: Italy",
+        emoji: "📅",
+        question: "In Taranto, Italy, when does Christmas start?",
+        options: [
+          { text: "November 22 (St. Cecilia)", emoji: "🎵", correct: true },
+          { text: "December 1", emoji: "📆", correct: false },
+          { text: "December 8 (Immaculate Conception)", emoji: "✨", correct: false }
+        ],
+        hint: "In Taranto, Christmas starts earlier than December!"
+      },
+      {
+        room: "IT",
+        roomLabel: "IT Room 3: Italy",
+        emoji: "🔢",
+        question: "What is the old traditional Italian Christmas game?",
+        options: [
+          { text: "Tombola (Bingo)", emoji: "🎱", correct: true },
+          { text: "Chess", emoji: "♟️", correct: false },
+          { text: "Dominoes", emoji: "🀱", correct: false }
+        ],
+        hint: "Players listen for numbers and cover them on a card!"
+      },
+      {
+        room: "IT",
+        roomLabel: "IT Room 3: Italy",
+        emoji: "🍰",
+        question: "Which Christmas cake from Verona has NO candied fruit?",
+        options: [
+          { text: "Pandoro", emoji: "⭐", correct: true },
+          { text: "Panettone", emoji: "🍞", correct: false },
+          { text: "Panforte", emoji: "🥧", correct: false }
+        ],
+        hint: "This cake is famous for what it does NOT have inside."
+      },
+      {
+        room: "IT",
+        roomLabel: "IT Room 3: Italy",
+        emoji: "🍩",
+        question: "What are 'pettole'?",
+        options: [
+          { text: "Sweet fried dough balls", emoji: "🍩", correct: true },
+          { text: "Winter shoes", emoji: "🥾", correct: false },
+          { text: "Christmas hats", emoji: "🎅", correct: false }
+        ],
+        hint: "You can't wear them—you eat them!"
+      },
+      {
+        room: "IT",
+        roomLabel: "IT Room 3: Italy",
+        emoji: "🍪",
+        question: "What is the shape of a 'cartellata' sweet?",
+        options: [
+          { text: "A flower / rose", emoji: "🌹", correct: true },
+          { text: "A star", emoji: "⭐", correct: false },
+          { text: "A heart", emoji: "❤️", correct: false }
+        ],
+        hint: "Think of a flower that grows in a garden, not a shape from math class."
+      },
+      {
+        room: "IT",
+        roomLabel: "IT Room 3: Italy",
+        emoji: "🎅",
+        question: "What do kids love to visit in Martina Franca at Christmas?",
+        options: [
+          { text: "Santa's Village & lights", emoji: "🎄", correct: true },
+          { text: "The city library", emoji: "📚", correct: false },
+          { text: "A train station", emoji: "🚆", correct: false }
+        ],
+        hint: "You don't go there to catch a train or read a book!"
+      }
     ];
 
-    let index = 0;
-    let seconds = 0;
-    let timerId = null;
-    let solved = false;
-    let hintOpen = false;
-    let currentOptions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let answered = false;
+
+    const progressBar = document.getElementById("progressBar");
+    const roomBadge = document.getElementById("roomBadge");
+    const qCounter = document.getElementById("qCounter");
+    const qEmoji = document.getElementById("qEmoji");
+    const qText = document.getElementById("qText");
+    const optionsContainer = document.getElementById("optionsContainer");
+    const feedback = document.getElementById("feedback");
+    const hintBtn = document.getElementById("hintBtn");
+    const hintBox = document.getElementById("hintBox");
+    const nextBtn = document.getElementById("nextBtn");
+    const restartBtn = document.getElementById("restartBtn");
+    const gameContent = document.getElementById("gameContent");
+
+    function updateRoomPills(room) {
+      const order = ["GR", "TR", "IT"];
+      const currentPos = order.indexOf(room);
+      order.forEach((r, idx) => {
+        const el = document.getElementById(`pill-${r}`);
+        el.classList.remove("active", "completed");
+        if (idx < currentPos) el.classList.add("completed");
+        else if (idx === currentPos) el.classList.add("active");
+      });
+    }
 
     function shuffle(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
+      return [...arr].sort(() => Math.random() - 0.5);
     }
 
-    function formatTime(sec) {
-      const m = String(Math.floor(sec / 60)).padStart(2, "0");
-      const s = String(sec % 60).padStart(2, "0");
-      return `${m}:${s}`;
-    }
+    function renderQuestion() {
+      answered = false;
+      const q = questions[currentIndex];
+      const progress = (currentIndex / questions.length) * 100;
+      progressBar.style.width = `${progress}%`;
 
-    function startTimer() {
-      clearInterval(timerId);
-      timerId = setInterval(() => {
-        seconds += 1;
-        document.getElementById("timeStat").textContent = formatTime(seconds);
-      }, 1000);
-    }
+      updateRoomPills(q.room);
+      roomBadge.textContent = q.roomLabel;
+      qCounter.textContent = `Question ${currentIndex + 1} of ${questions.length}`;
+      qEmoji.textContent = q.emoji;
+      qText.textContent = q.question;
 
-    function updateHeader(isComplete = false) {
-      const doorNum = isComplete ? DOORS.length : index + 1;
-      document.getElementById("doorStat").textContent = `${doorNum} / ${DOORS.length}`;
-      const pct = isComplete ? 100 : (index / DOORS.length) * 100;
-      document.getElementById("progressBar").style.width = `${pct}%`;
+      feedback.textContent = "";
+      feedback.className = "feedback";
+      hintBox.style.display = "none";
+      hintBox.textContent = `💡 Hint: ${q.hint}`;
+      nextBtn.style.display = "none";
 
-      const activeCountry = isComplete ? null : DOORS[index].country;
-      const doneCountries = new Set(DOORS.slice(0, index).map(d => d.country));
-
-      ["GR", "TR", "IT"].forEach(code => {
-        const el = document.getElementById(`pill-${code}`);
-        el.classList.remove("active", "done");
-        if (isComplete || doneCountries.has(code)) {
-          el.classList.add("done");
-        } else if (activeCountry === code) {
-          el.classList.add("active");
-        }
-      });
-    }
-
-    function renderDoor() {
-      solved = false;
-      hintOpen = false;
-      updateHeader(false);
-
-      const d = DOORS[index];
-      currentOptions = shuffle(d.options);
-
-      const body = document.getElementById("gameBody");
-      body.innerHTML = `
-        <div class="meta-row">
-          <div class="room-tag">${d.country === "GR" ? "🇬🇷" : d.country === "TR" ? "🇹🇷" : "🇮🇹"} ${d.room}</div>
-          <div class="q-count">Question ${index + 1} of ${DOORS.length}</div>
-        </div>
-        <h2 class="question">${d.emoji} ${d.q}</h2>
-        <div class="options" id="optionsBox"></div>
-        <div class="feedback" id="feedbackBox"></div>
-        <div class="hint-box" id="hintBox">💡 ${d.hint}</div>
-        <div class="actions">
-          <button class="btn btn-hint" id="hintBtn" type="button">Hint 💡</button>
-          <button class="btn btn-next" id="nextBtn" type="button">${index === DOORS.length - 1 ? "Finish 🔑" : "Next Door →"}</button>
-        </div>
-      `;
-
-      const box = document.getElementById("optionsBox");
-      currentOptions.forEach(optText => {
+      optionsContainer.innerHTML = "";
+      shuffle(q.options).forEach((opt) => {
         const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "opt";
-        btn.textContent = optText;
-        btn.addEventListener("click", () => checkAnswer(btn, optText, d.answer));
-        box.appendChild(btn);
-      });
-
-      document.getElementById("hintBtn").addEventListener("click", () => {
-        hintOpen = !hintOpen;
-        document.getElementById("hintBox").classList.toggle("show", hintOpen);
-        document.getElementById("hintBtn").textContent = hintOpen ? "Hide Hint 🙈" : "Hint 💡";
-      });
-
-      document.getElementById("nextBtn").addEventListener("click", () => {
-        if (index < DOORS.length - 1) {
-          index += 1;
-          renderDoor();
-        } else {
-          renderComplete();
-        }
+        btn.className = "option-btn";
+        btn.innerHTML = `<span class="option-emoji">${opt.emoji}</span><span>${opt.text}</span>`;
+        btn.addEventListener("click", () => handleAnswer(btn, opt.correct));
+        optionsContainer.appendChild(btn);
       });
     }
 
-    function checkAnswer(btn, chosen, correct) {
-      if (solved) return;
-      const fb = document.getElementById("feedbackBox");
-      if (chosen === correct) {
-        solved = true;
-        btn.classList.add("right");
-        document.querySelectorAll(".opt").forEach(b => (b.disabled = true));
-        fb.className = "feedback ok";
-        fb.textContent = "Great job! Door unlocked! 🔓";
-        document.getElementById("nextBtn").classList.add("show");
+    function handleAnswer(selectedBtn, isCorrect) {
+      if (answered) return;
+      answered = true;
+
+      const allBtns = optionsContainer.querySelectorAll(".option-btn");
+      allBtns.forEach((btn) => (btn.disabled = true));
+
+      if (isCorrect) {
+        selectedBtn.classList.add("correct");
+        score++;
+        feedback.textContent = "Awesome job! That's the right answer! 🎉";
+        feedback.classList.add("ok");
       } else {
-        btn.classList.add("wrong");
-        btn.disabled = true;
-        fb.className = "feedback err";
-        fb.textContent = "Try again! 😊";
+        selectedBtn.classList.add("wrong");
+        feedback.textContent = "Nice try! Let's check the correct answer above. ✨";
+        feedback.classList.add("err");
+        const correctOpt = questions[currentIndex].options.find((o) => o.correct);
+        allBtns.forEach((btn) => {
+          if (btn.textContent.includes(correctOpt.text)) {
+            btn.classList.add("correct");
+          }
+        });
       }
+
+      nextBtn.style.display = "inline-block";
+      nextBtn.textContent =
+        currentIndex === questions.length - 1 ? "Finish Game 🏆" : "Next Question ➜";
     }
 
-    function renderComplete() {
-      clearInterval(timerId);
-      updateHeader(true);
-      const finalTime = formatTime(seconds);
+    function showEndScreen() {
+      progressBar.style.width = "100%";
+      ["GR", "TR", "IT"].forEach((r) => {
+        const el = document.getElementById(`pill-${r}`);
+        el.classList.remove("active");
+        el.classList.add("completed");
+      });
 
-      document.getElementById("gameBody").innerHTML = `
-        <div class="complete">
-          <div class="trophy-row">🎉 🏆 🔑</div>
-          <h2>🎉 MISSION COMPLETE! 🎉</h2>
-          <p>You know the Christmas traditions of Greece, Turkey, and Italy! Our Stories, Our Heritage — Well done!</p>
-          <div class="summary-cards">
-            <div class="sum-card sum-doors">
-              <span>DOORS</span>
-              <strong>14 / 14</strong>
-            </div>
-            <div class="sum-card sum-time">
-              <span>TIME</span>
-              <strong>${finalTime}</strong>
-            </div>
-          </div>
-          <button class="btn btn-play" id="playAgainBtn" type="button">Play Again ↻</button>
+      gameContent.innerHTML = `
+        <div class="end-screen">
+          <div class="end-emoji">🏆🎉</div>
+          <h2>Congratulations, Explorers!</h2>
+          <p>You completed all 3 rooms (Greece, Turkey &amp; Italy)!<br>Your score: <strong>${score} / ${questions.length}</strong></p>
+          <button class="play-again-btn" onclick="location.reload()">Play Again 🔄</button>
         </div>
       `;
-
-      document.getElementById("playAgainBtn").addEventListener("click", () => {
-        index = 0;
-        seconds = 0;
-        document.getElementById("timeStat").textContent = "00:00";
-        startTimer();
-        renderDoor();
-      });
     }
 
-    startTimer();
-    renderDoor();
+    hintBtn.addEventListener("click", () => {
+      hintBox.style.display = hintBox.style.display === "block" ? "none" : "block";
+    });
+
+    nextBtn.addEventListener("click", () => {
+      currentIndex++;
+      if (currentIndex < questions.length) {
+        renderQuestion();
+      } else {
+        showEndScreen();
+      }
+    });
+
+    restartBtn.addEventListener("click", () => location.reload());
+
+    renderQuestion();
   </script>
 </body>
 </html>
